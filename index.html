@@ -1,0 +1,1222 @@
+import React, { useState, useEffect } from 'react';
+
+// --- SVG Icon Components ---
+// Using inline SVGs as we can't import libraries like lucide-react in a single file
+
+const MenuIcon = ({ className = "w-6 h-6" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+);
+
+const XIcon = ({ className = "w-6 h-6" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <line x1="18" y1="6" x2="6" y2="18"></line>
+    <line x1="6" y1="6" x2="18" y2="18"></line>
+  </svg>
+);
+
+const CheckCircleIcon = ({ className = "w-6 h-6" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+  </svg>
+);
+
+const ShieldCheckIcon = ({ className = "w-6 h-6" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <path d="m9 12 2 2 4-4"></path>
+  </svg>
+);
+
+const ArrowRightIcon = ({ className = "w-5 h-5" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+    <polyline points="12 5 19 12 12 19"></polyline>
+  </svg>
+);
+
+const StarIcon = ({ className = "w-5 h-5", isFilled = true }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill={isFilled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </svg>
+);
+
+const PlayCircleIcon = ({ className = "w-16 h-16" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="white" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="10"></circle>
+    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+  </svg>
+);
+
+const BookOpenIcon = ({ className = "w-8 h-8" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+  </svg>
+);
+
+const BriefcaseIcon = ({ className = "w-8 h-8" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+  </svg>
+);
+
+const UsersIcon = ({ className = "w-8 h-8" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="9" cy="7" r="4"></circle>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+  </svg>
+);
+
+const MapPinIcon = ({ className = "w-6 h-6" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </svg>
+);
+
+const GlobeIcon = ({ className = "w-6 h-6" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="2" y1="12" x2="22" y2="12"></line>
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+  </svg>
+);
+
+const GraduationCapIcon = ({ className = "w-6 h-6" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+    <path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"></path>
+  </svg>
+);
+
+const ChevronDownIcon = ({ className = "w-5 h-5" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </svg>
+);
+
+// --- Constants ---
+const MOCK_PROGRAMS = [
+  {
+    icon: <UsersIcon className="w-8 h-8 text-emerald-500" />,
+    title: "GEP – General English",
+    target: "Adults",
+    focus: "Daily communication, workplace skills",
+    duration: "2 months"
+  },
+  {
+    icon: <BookOpenIcon className="w-8 h-8 text-emerald-500" />,
+    title: "AEP – Academic English",
+    target: "University students",
+    focus: "Thesis writing, presentations",
+    duration: "2 months"
+  },
+  {
+    icon: <BriefcaseIcon className="w-8 h-8 text-emerald-500" />,
+    title: "Business & Technical English",
+    target: "Working professionals",
+    focus: "Industry-focused fluency",
+    duration: "3 months"
+  },
+  {
+    icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8 text-emerald-500"><path d="M4.18 19.12a2 2 0 0 1-1.09-3.74l1.42-1.14a2 2 0 0 0 .54-3.74l-1.42-1.14a2 2 0 0 1 1.09-3.74l1.42 1.14a2 2 0 0 0 3.74-.54l1.14-1.42a2 2 0 0 1 3.74 1.09l1.14 1.42a2 2 0 0 0 3.74.54l1.42-1.14a2 2 0 0 1 3.74 1.09l-1.14 1.42a2 2 0 0 0 .54 3.74l1.14 1.42a2 2 0 0 1-1.09 3.74l-1.14-1.42a2 2 0 0 0-3.74-.54l-1.42 1.14a2 2 0 0 1-3.74-1.09l-1.42-1.14a2 2 0 0 0-3.74.54z"></path><circle cx="12" cy="12" r="3"></circle></svg>,
+    title: "GET – Global English for Teens",
+    target: "Ages 13–18",
+    focus: "Fun learning, confidence building",
+    duration: "Weekly ongoing"
+  }
+];
+
+const MOCK_TEACHERS = [
+  {
+    id: 1,
+    name: "Fatima Zohra",
+    qualifications: "MA in Applied Linguistics, PECSB Certified",
+    experience: "5+ years teaching professionals",
+    rating: 4.8,
+    reviews: 120,
+    videoUrl: "https://placehold.co/300x200/a7f3d0/14532d?text=Teacher+Intro",
+    imageUrl: "https://placehold.co/100x100/a7f3d0/14532d?text=FZ"
+  },
+  {
+    id: 2,
+    name: "Ahmed Benali",
+    qualifications: "B.Ed, CELTA Certified",
+    experience: "3 years, specialized in Academic English (AEP)",
+    rating: 4.9,
+    reviews: 85,
+    videoUrl: "https://placehold.co/300x200/a7f3d0/14532d?text=Teacher+Intro",
+    imageUrl: "https://placehold.co/100x100/a7f3d0/14532d?text=AB"
+  },
+  {
+    id: 3,
+    name: "Lila Ait-Kaci",
+    qualifications: "PECSB Certified, 4 years experience",
+    experience: "Expert in Global English for Teens (GET)",
+    rating: 4.7,
+    reviews: 92,
+    videoUrl: "https://placehold.co/300x200/a7f3d0/14532d?text=Teacher+Intro",
+    imageUrl: "https://placehold.co/100x100/a7f3d0/14532d?text=LA"
+  }
+];
+
+// --- Layout Components ---
+
+const Navbar = ({ setPage }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const NavLink = ({ page, children }) => (
+    <button
+      onClick={() => {
+        setPage(page);
+        setIsMobileMenuOpen(false);
+        window.scrollTo(0, 0);
+      }}
+      className="text-gray-600 hover:text-emerald-600 transition-colors font-medium px-3 py-2 rounded-md"
+    >
+      {children}
+    </button>
+  );
+
+  return (
+    <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
+          {/* Logo */}
+          <button
+            onClick={() => {
+              setPage('home');
+              window.scrollTo(0, 0);
+            }}
+            className="flex-shrink-0 flex items-center"
+          >
+            <span className="text-2xl font-bold text-emerald-600">PECSB</span>
+            <span className="text-2xl font-light text-gray-700 ml-2">Algeria</span>
+          </button>
+          
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex lg:items-center lg:space-x-2">
+            <NavLink page="home">Online Academy</NavLink>
+            <NavLink page="centres">Learning Centres</NavLink>
+            <NavLink page="pathways">University Pathways</NavLink>
+            <NavLink page="findTeacher">Find a Teacher</NavLink>
+            <NavLink page="courses">Courses</NavLink>
+          </div>
+          
+          {/* Mobile Menu Button */}
+          <div className="flex items-center lg:hidden">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500"
+            >
+              {isMobileMenuOpen ? <XIcon /> : <MenuIcon />}
+            </button>
+          </div>
+
+          {/* Right side button (Desktop) */}
+          <div className="hidden lg:flex items-center">
+             <button onClick={() => setPage('placementTest')} className="ml-6 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+              Start Free Test
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden absolute top-20 inset-x-0 bg-white shadow-lg z-40 p-4">
+          <div className="flex flex-col space-y-3">
+            <NavLink page="home">Online Academy</NavLink>
+            <NavLink page="centres">Learning Centres</NavLink>
+            <NavLink page="pathways">University Pathways</NavLink>
+            <hr />
+            <NavLink page="findTeacher">Find a Teacher</NavLink>
+            <NavLink page="courses">Courses & Pricing</NavLink>
+            <NavLink page="placementTest">Placement Test</NavLink>
+            <NavLink page="dashboard">Student Dashboard</NavLink>
+            <NavLink page="safety">Safety & Policies</NavLink>
+            <button onClick={() => { setPage('placementTest'); setIsMobileMenuOpen(false); }} className="w-full mt-4 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+              Start Free Test
+            </button>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+const Footer = ({ setPage }) => {
+  const FooterLink = ({ page, children }) => (
+    <button
+      onClick={() => {
+        setPage(page);
+        window.scrollTo(0, 0);
+      }}
+      className="text-base text-gray-500 hover:text-gray-900"
+    >
+      {children}
+    </button>
+  );
+
+  return (
+    <footer className="bg-gray-50" aria-labelledby="footer-heading">
+      <h2 id="footer-heading" className="sr-only">Footer</h2>
+      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
+        <div className="xl:grid xl:grid-cols-3 xl:gap-8">
+          <div className="space-y-8 xl:col-span-1">
+             <span className="text-3xl font-bold text-emerald-600">PECSB</span>
+            <span className="text-3xl font-light text-gray-700 ml-2">Algeria</span>
+            <p className="text-gray-500 text-base">
+              Empowering Algeria through accessible, high-quality English education.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+            <div className="md:grid md:grid-cols-2 md:gap-8">
+              <div>
+                <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Online Academy</h3>
+                <ul role="list" className="mt-4 space-y-4">
+                  <li><FooterLink page="findTeacher">Find a Teacher</FooterLink></li>
+                  <li><FooterLink page="courses">Courses & Pricing</FooterLink></li>
+                  <li><FooterLink page="placementTest">Placement Test</FooterLink></li>
+                </ul>
+              </div>
+              <div className="mt-12 md:mt-0">
+                <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Company</h3>
+                <ul role="list" className="mt-4 space-y-4">
+                  <li><FooterLink page="centres">Learning Centres</FooterLink></li>
+                  <li><FooterLink page="pathways">University Pathways</FooterLink></li>
+                  <li><FooterLink page="safety">Safety & Policies</FooterLink></li>
+                </ul>
+              </div>
+            </div>
+            <div className="md:grid md:grid-cols-1 md:gap-8">
+              <div>
+                <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
+                <ul role="list" className="mt-4 space-y-4">
+                  <li><button className="text-base text-gray-500 hover:text-gray-900">Privacy</button></li>
+                  <li><button className="text-base text-gray-500 hover:text-gray-900">Terms</button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="mt-12 border-t border-gray-200 pt-8">
+          <p className="text-base text-gray-400 xl:text-center">&copy; 2025 PECSB Algeria. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+const LeadMagnetModal = ({ show, onClose }) => {
+  if (!show) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={onClose}>
+      <div 
+        className="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full m-4 overflow-hidden transform transition-all" 
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 z-10"
+        >
+          <XIcon className="w-6 h-6" />
+        </button>
+        <div className="p-8 text-center">
+          <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <BookOpenIcon className="w-8 h-8" />
+          </div>
+          <h2 className="text-3xl font-bold text-gray-900 mb-3">Try a Free English Class!</h2>
+          <p className="text-lg text-gray-600 mb-6">
+            Limited monthly slots are available. Sign up now to secure your free 1-hour trial class with a certified teacher.
+          </p>
+          <form className="flex flex-col space-y-4">
+            <input 
+              type="email" 
+              placeholder="Enter your email" 
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <button 
+              type="submit"
+              className="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+            >
+              Claim My Free Class
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Page Components ---
+
+const CTAButton = ({ onClick, children, className = "" }) => (
+  <button
+    onClick={onClick}
+    className={`inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-medium rounded-full shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 ${className}`}
+  >
+    {children} <ArrowRightIcon className="ml-2 -mr-1 w-5 h-5" />
+  </button>
+);
+
+// --- Page 1: Online English Academy ---
+const HomePage = ({ setPage }) => {
+  return (
+    <div className="bg-white">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
+            <svg
+              className="hidden lg:block absolute right-0 inset-y-0 h-full w-48 text-white transform translate-x-1/2"
+              fill="currentColor"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <polygon points="50,0 100,0 50,100 0,100" />
+            </svg>
+            <div className="relative pt-6 px-4 sm:px-6 lg:px-8"></div>
+            <main className="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+              <div className="sm:text-center lg:text-left">
+                <h1 className="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                  <span className="block xl:inline">Empowering Algeria</span>{' '}
+                  <span className="block text-emerald-600 xl:inline">Through English.</span>
+                </h1>
+                <p className="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                  PECSB brings world-class English learning directly to Algerians through a secure and interactive online platform, connecting local certified teachers with students nationwide. Flexible. Affordable. Trusted.
+                </p>
+                <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                  <div className="rounded-full shadow">
+                    <CTAButton onClick={() => setPage('courses')}>
+                      View Programmes
+                    </CTAButton>
+                  </div>
+                  <div className="mt-3 sm:mt-0 sm:ml-3">
+                    <button
+                      onClick={() => setPage('placementTest')}
+                      className="w-full flex items-center justify-center px-8 py-4 border border-transparent text-lg font-medium rounded-full text-emerald-700 bg-emerald-100 hover:bg-emerald-200 transition-colors md:py-4 md:text-lg md:px-10"
+                    >
+                      Take Free Test
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+        <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+          <img
+            className="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full"
+            src="https://placehold.co/1000x800/a7f3d0/14532d?text=Algerian+Student+Learning+Online"
+            alt="Student learning English online"
+            onError={(e) => e.target.src = 'https://placehold.co/1000x800/eeeeee/cccccc?text=Image+Not+Found'}
+          />
+        </div>
+      </div>
+
+      {/* Why Learn Online? Section */}
+      <div className="py-16 bg-gray-50 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-base font-semibold text-emerald-600 tracking-wide uppercase">Why Learn English Online?</h2>
+            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              The Smart Choice for Algerians
+            </p>
+          </div>
+          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "Learn Safely", desc: "Learn safely and conveniently from the comfort of your home." },
+              { title: "Affordable", desc: "Affordable programmes for students, professionals & teens." },
+              { title: "Improve Prospects", desc: "Improve communication, academic skills & employment prospects." },
+              { title: "Career Success", desc: "A national platform supporting your long-term career success." }
+            ].map((item) => (
+              <div key={item.title} className="bg-white p-6 rounded-2xl shadow-lg">
+                <div className="flex-shrink-0">
+                  <CheckCircleIcon className="h-8 w-8 text-emerald-500" />
+                </div>
+                <h3 className="mt-4 text-xl font-bold text-gray-900">{item.title}</h3>
+                <p className="mt-2 text-base text-gray-500">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Programmes Offered Section */}
+      <div className="py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-base font-semibold text-emerald-600 tracking-wide uppercase">Programmes Offered</h2>
+            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Courses Designed For You
+            </p>
+          </div>
+          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {MOCK_PROGRAMS.map((program) => (
+              <div key={program.title} className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col">
+                <div className="flex-shrink-0">{program.icon}</div>
+                <h3 className="mt-4 text-xl font-bold text-gray-900">{program.title}</h3>
+                <p className="mt-2 text-base text-gray-500"><span className="font-semibold text-gray-700">Target:</span> {program.target}</p>
+                <p className="mt-1 text-base text-gray-500"><span className="font-semibold text-gray-700">Focus:</span> {program.focus}</p>
+                <p className="mt-1 text-base text-gray-500"><span className="font-semibold text-gray-700">Duration:</span> {program.duration}</p>
+                <button 
+                  onClick={() => setPage('courses')} 
+                  className="mt-6 text-emerald-600 hover:text-emerald-800 font-semibold flex items-center"
+                >
+                  Learn More <ArrowRightIcon className="ml-1 w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      {/* Teacher Quality & Security Section */}
+      <div className="bg-emerald-700 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+          <div>
+            <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
+              Teacher Quality & Student Security
+            </h2>
+            <p className="mt-4 text-xl text-emerald-100">
+              Your trust is our priority. We ensure a safe and professional learning environment with verified, high-quality local teachers.
+            </p>
+            <ul className="mt-8 space-y-4">
+              {[
+                "Local teachers (28–35 years old)",
+                "Pass PECSB English & Teaching interview",
+                "Compulsory teacher training",
+                "All classes recorded for protection",
+                "Company-managed payments (no private deals)"
+              ].map((item) => (
+                <li key={item} className="flex items-start">
+                  <div className="flex-shrink-0">
+                    <ShieldCheckIcon className="h-6 w-6 text-emerald-300" />
+                  </div>
+                  <p className="ml-3 text-lg text-emerald-50">{item}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-10 lg:mt-0">
+            <img 
+              className="rounded-2xl shadow-xl"
+              src="https://placehold.co/600x450/a7f3d0/14532d?text=PECSB+Certified+Teacher" 
+              alt="Certified Teacher"
+              onError={(e) => e.target.src = 'https://placehold.co/600x450/eeeeee/cccccc?text=Image+Not+Found'}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Student Journey Flow Section */}
+      <div className="py-16 bg-gray-50 sm:py-24 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-base font-semibold text-emerald-600 tracking-wide uppercase">Student Journey</h2>
+            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Your Path to Fluency
+            </p>
+          </div>
+          <div className="relative">
+            {/* Dotted line for desktop */}
+            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gray-300 border-dashed -translate-y-1/2" aria-hidden="true"></div>
+            
+            <div className="relative grid grid-cols-1 gap-y-12 lg:grid-cols-5 lg:gap-x-8">
+              {[
+                { num: 1, title: "Sign-up & Placement Test" },
+                { num: 2, title: "Free 1-hour Trial Class" },
+                { num: 3, title: "Choose Teacher + Schedule" },
+                { num: 4, title: "Continuous Progress Tracking" },
+                { num: 5, title: "Certificate upon Completion" }
+              ].map((step) => (
+                <div key={step.num} className="relative flex flex-col items-center text-center">
+                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-emerald-600 text-white font-bold text-2xl z-10 shadow-lg">
+                    {step.num}
+                  </div>
+                  <h3 className="mt-4 text-xl font-semibold text-gray-900">{step.title}</h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Subpages Navigation Section */}
+      <div className="py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Explore Our Online Platform
+            </h2>
+            <p className="mt-4 text-xl text-gray-500">
+              All the tools you need for a seamless learning experience.
+            </p>
+          </div>
+          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              { page: "findTeacher", title: "Find a Teacher", desc: "Browse profiles, watch intros, and pick your perfect teacher." },
+              { page: "courses", title: "Courses & Pricing", desc: "Discover our programs, fees, and scholarship options." },
+              { page: "placementTest", title: "Placement Test", desc: "Take our free test to find your CEFR level." },
+              { page: "dashboard", title: "Student Dashboard", desc: "Track progress, access recordings, and manage your schedule." },
+              { page: "safety", title: "Safety & Policies", desc: "Learn about our data privacy and student protection rules." }
+            ].map((item) => (
+               <div key={item.page} className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900">{item.title}</h3>
+                  <p className="mt-2 text-base text-gray-500">{item.desc}</p>
+                </div>
+                <button 
+                  onClick={() => setPage(item.page)} 
+                  className="mt-6 text-emerald-600 hover:text-emerald-800 font-semibold flex items-center"
+                >
+                  Learn More <ArrowRightIcon className="ml-1 w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+// --- Page 2: Physical English Learning Centres ---
+const CentresPage = ({ setPage }) => {
+  return (
+    <div className="bg-white">
+      {/* Hero Section */}
+      <div className="relative bg-gray-800 text-white overflow-hidden">
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: "url('https://placehold.co/1600x900/1f2937/a7f3d0?text=Local+Algerian+Community+Centre')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+          aria-hidden="true"
+        >
+          <div className="absolute inset-0 bg-gray-900 opacity-70"></div>
+        </div>
+        <div className="relative max-w-7xl mx-auto py-32 px-4 sm:py-48 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl">
+            English For Every Township in Algeria
+          </h1>
+          <p className="mt-6 text-xl text-gray-200 max-w-3xl mx-auto">
+            We partner with local education centres so every Algerian community can access high-quality English learning — without traveling far.
+          </p>
+          <div className="mt-10">
+            <CTAButton onClick={() => { /* Contact form/modal */ }}>
+              Partner With Us
+            </CTAButton>
+          </div>
+        </div>
+      </div>
+
+      {/* Benefits Section */}
+      <div className="py-16 bg-white sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-base font-semibold text-emerald-600 tracking-wide uppercase">Our Partnership Model</h2>
+            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Sustainable & Community-Focused
+            </p>
+          </div>
+          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: <MapPinIcon className="h-8 w-8 text-emerald-500" />, title: "Existing Facilities", desc: "Uses existing facilities, meaning no new construction costs." },
+              { icon: <UsersIcon className="h-8 w-8 text-emerald-500" />, title: "Trusted Locations", desc: "Operates in community-trusted locations known to families." },
+              { icon: <CheckCircleIcon className="h-8 w-8 text-emerald-500" />, title: "Approved Curriculum", desc: "Implements a Ministry-approved curriculum for quality assurance." },
+              { icon: <GraduationCapIcon className="h-8 w-8 text-emerald-500" />, title: "Scholarships", desc: "Offers scholarships for low-income families in the community." }
+            ].map((item) => (
+              <div key={item.title} className="bg-gray-50 p-6 rounded-2xl shadow-lg">
+                <div className="flex-shrink-0">{item.icon}</div>
+                <h3 className="mt-4 text-xl font-bold text-gray-900">{item.title}</h3>
+                <p className="mt-2 text-base text-gray-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Programmes & Format Section */}
+      <div className="py-16 bg-gray-50 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+          <div>
+            <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              What We Offer in Centres
+            </h2>
+            <p className="mt-4 text-xl text-gray-500">
+              Our physical centres provide a blended learning environment that fosters both structured learning and practical speaking skills.
+            </p>
+            <div className="mt-8">
+              <h3 className="text-xl font-bold text-gray-900">Available Programmes:</h3>
+              <p className="text-lg text-gray-600">GEP, AEP, Business English, & GET</p>
+              
+              <h3 className="mt-6 text-xl font-bold text-gray-900">Learning Format:</h3>
+              <p className="text-lg text-gray-600">Group classes + Interactive Speaking labs</p>
+            </div>
+          </div>
+          <div className="mt-10 lg:mt-0">
+            <img 
+              className="rounded-2xl shadow-xl"
+              src="https://placehold.co/600x450/a7f3d0/14532d?text=Students+in+Speaking+Lab" 
+              alt="Students in a classroom"
+              onError={(e) => e.target.src = 'https://placehold.co/600x450/eeeeee/cccccc?text=Image+Not+Found'}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Expansion Plan Section */}
+      <div className="bg-emerald-700 text-white py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            Our Expansion Plan
+          </h2>
+          <p className="mt-4 text-xl text-emerald-100 max-w-3xl mx-auto">
+            We are committed to reaching every corner of Algeria, ensuring no community is left behind.
+          </p>
+          <div className="mt-16 flex flex-col md:flex-row justify-center items-center md:space-x-8 space-y-8 md:space-y-0">
+            <div className="text-center">
+              <span className="block text-5xl font-bold text-white">58</span>
+              <span className="block mt-1 text-xl text-emerald-200">Provinces</span>
+            </div>
+            <ArrowRightIcon className="w-8 h-8 text-emerald-300 hidden md:block" />
+            <div className="text-center">
+              <span className="block text-5xl font-bold text-white">553</span>
+              <span className="block mt-1 text-xl text-emerald-200">Districts</span>
+            </div>
+            <ArrowRightIcon className="w-8 h-8 text-emerald-300 hidden md:block" />
+            <div className="text-center">
+              <span className="block text-5xl font-bold text-white">1,541</span>
+              <span className="block mt-1 text-xl text-emerald-200">Townships</span>
+            </div>
+          </div>
+           <div className="mt-16">
+            <CTAButton onClick={() => { /* Contact form/modal */ }} className="bg-white text-emerald-700 hover:bg-gray-100">
+              Bring English to Your Community
+            </CTAButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+// --- Page 3: International University Pathways ---
+const PathwaysPage = ({ setPage }) => {
+  return (
+    <div className="bg-white">
+      {/* Hero Section */}
+      <div className="relative bg-gray-50 overflow-hidden">
+        <div className="max-w-7xl mx-auto py-32 px-4 sm:py-48 sm:px-6 lg:px-8 text-center">
+           <div className="max-w-xs mx-auto mb-6">
+            <GraduationCapIcon className="h-24 w-24 text-emerald-600 mx-auto" />
+           </div>
+          <h1 className="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+            Study Locally. Graduate Internationally.
+          </h1>
+          <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto">
+            Through our partnerships with globally recognized universities, Algerian students can earn international academic qualifications — while studying in Algeria.
+          </p>
+          <div className="mt-10">
+            <CTAButton onClick={() => { /* Application form */ }}>
+              Explore University Pathways
+            </CTAButton>
+          </div>
+        </div>
+      </div>
+
+      {/* Study Fields Section */}
+      <div className="py-16 bg-white sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-base font-semibold text-emerald-600 tracking-wide uppercase">Available Study Fields</h2>
+            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Globally Recognized Qualifications
+            </p>
+          </div>
+          <div className="mt-16 flow-root">
+            <div className="flex flex-wrap justify-center -m-4">
+              {[
+                "English", "Business Administration", "Computer Science", 
+                "Medicine & Health Sciences", "Management & HR"
+              ].map((field) => (
+                <div key={field} className="m-4">
+                  <span className="inline-flex items-center px-6 py-3 rounded-full text-lg font-medium bg-emerald-100 text-emerald-800">
+                    {field}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Why This Matters Section */}
+      <div className="bg-gray-50 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+           <div className="mt-10 lg:mt-0">
+            <img 
+              className="rounded-2xl shadow-xl"
+              src="https://placehold.co/600x450/a7f3d0/14532d?text=Algerian+Graduate" 
+              alt="Happy Algerian graduate"
+              onError={(e) => e.target.src = 'https://placehold.co/600x450/eeeeee/cccccc?text=Image+Not+Found'}
+            />
+          </div>
+          <div className="mt-10 lg:mt-0 lg:row-start-1 lg:col-start-2">
+            <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Why This Matters
+            </h2>
+            <p className="mt-4 text-xl text-gray-500">
+              We provide the benefits of an international education without the drawbacks of moving abroad.
+            </p>
+            <ul className="mt-8 space-y-4">
+              {[
+                "No high living costs abroad",
+                "Parents can supervise progress",
+                "Graduates gain global job opportunities",
+                "Accredited certifications accepted worldwide"
+              ].map((item) => (
+                <li key={item} className="flex items-start">
+                  <div className="flex-shrink-0">
+                    <CheckCircleIcon className="h-6 w-6 text-emerald-500" />
+                  </div>
+                  <p className="ml-3 text-lg text-gray-700">{item}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Scholarships Section */}
+      <div className="bg-white py-16 sm:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            Scholarships Available
+          </h2>
+          <p className="mt-4 text-xl text-gray-600">
+            We believe in rewarding excellence and supporting potential. Scholarships are available for outstanding academic and financial-need cases.
+          </p>
+          <div className="mt-10">
+            <CTAButton onClick={() => { /* Application form */ }}>
+              Apply for a Scholarship
+            </CTAButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Sub-Pages (for Page 1) ---
+
+const PageHeader = ({ title, subtitle }) => (
+  <div className="bg-gray-50 pt-16 pb-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 className="text-4xl font-extrabold text-gray-900 text-center">{title}</h1>
+      {subtitle && <p className="mt-4 text-xl text-gray-600 text-center max-w-3xl mx-auto">{subtitle}</p>}
+    </div>
+  </div>
+);
+
+// --- Subpage A: Find a Teacher ---
+const FindTeacherPage = ({ setPage }) => {
+  return (
+    <div className="bg-white">
+      <PageHeader
+        title="Find a Teacher"
+        subtitle="Choose your perfect English teacher — verified, trained, and motivating."
+      />
+      
+      {/* Search/Filter Bar (Mock) */}
+      <div className="py-6 bg-gray-100 border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-4">
+          <input type="text" placeholder="Search by name or keyword" className="flex-grow px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <select className="px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option>All Programmes (GEP, AEP...)</option>
+            <option>GEP – General English</option>
+            <option>AEP – Academic English</option>
+          </select>
+          <select className="px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option>Any Availability</option>
+            <option>Mornings</option>
+            <option>Afternoons</option>
+            <option>Evenings</option>
+          </select>
+        </div>
+      </div>
+      
+      {/* Teacher Grid */}
+      <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {MOCK_TEACHERS.map((teacher) => (
+            <div key={teacher.id} className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+              <div className="relative h-48">
+                <img 
+                  className="w-full h-full object-cover" 
+                  src={teacher.videoUrl} 
+                  alt={`${teacher.name} intro video`} 
+                  onError={(e) => e.target.src = 'https://placehold.co/300x200/eeeeee/cccccc?text=Image+Not+Found'}
+                />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                  <PlayCircleIcon className="w-16 h-16 text-white/80" />
+                </div>
+                <img 
+                  className="absolute bottom-0 left-4 translate-y-1/2 w-24 h-24 rounded-full border-4 border-white shadow-lg"
+                  src={teacher.imageUrl}
+                  alt={teacher.name}
+                  onError={(e) => e.target.src = 'https://placehold.co/100x100/eeeeee/cccccc?text=N/A'}
+                />
+              </div>
+              <div className="p-6 pt-16">
+                <h3 className="text-2xl font-bold text-gray-900">{teacher.name}</h3>
+                <p className="mt-1 text-emerald-600 font-medium">{teacher.qualifications}</p>
+                <p className="mt-3 text-base text-gray-500">{teacher.experience}</p>
+                
+                <div className="flex items-center mt-3">
+                  <StarIcon className="w-5 h-5 text-yellow-400" isFilled={true} />
+                  <StarIcon className="w-5 h-5 text-yellow-400" isFilled={true} />
+                  <StarIcon className="w-5 h-5 text-yellow-400" isFilled={true} />
+                  <StarIcon className="w-5 h-5 text-yellow-400" isFilled={true} />
+                  <StarIcon className="w-5 h-5 text-yellow-400" isFilled={teacher.rating > 4.5} />
+                  <span className="ml-2 text-gray-600 font-semibold">{teacher.rating}</span>
+                  <span className="ml-1 text-gray-400">({teacher.reviews} reviews)</span>
+                </div>
+                
+                <button className="mt-6 w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+                  Request Trial Class
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Subpage B: Courses & Pricing ---
+const CoursesPage = ({ setPage }) => {
+  return (
+    <div className="bg-white">
+      <PageHeader
+        title="Courses & Pricing"
+        subtitle="Find the perfect programme to match your goals and budget."
+      />
+      
+      {/* Pricing Table */}
+      <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200 shadow-lg rounded-2xl overflow-hidden">
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Programme</th>
+                <th scope="col" className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                <th scope="col" className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Certification</th>
+                <th scope="col" className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Regular Price</th>
+                <th scope="col" className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Scholarship Price</th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {[
+                { p: "GEP – General English", d: "2 months", c: "Yes", r: "15,000 DZD", s: "10,000 DZD" },
+                { p: "AEP – Academic English", d: "2 months", c: "Yes", r: "18,000 DZD", s: "12,000 DZD" },
+                { p: "Business & Technical English", d: "3 months", c: "Yes", r: "25,000 DZD", s: "N/A" },
+                { p: "GET – Global English for Teens", d: "Weekly (ongoing)", c: "Monthly", r: "8,000 DZD/mo", s: "6,000 DZD/mo" },
+              ].map((item) => (
+                <tr key={item.p}>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">{item.p}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{item.d}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{item.c}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{item.r}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-emerald-600 font-semibold">{item.s}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      {/* Promotions Section */}
+      <div className="bg-gray-50 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+          <div>
+            <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Promotions & Referral Rewards
+            </h2>
+            <p className="mt-4 text-xl text-gray-500">
+              We make learning even more affordable. Check out our latest offers.
+            </p>
+            <ul className="mt-8 space-y-4">
+              <li className="flex items-start">
+                <div className="flex-shrink-0"><CheckCircleIcon className="h-6 w-6 text-emerald-500" /></div>
+                <p className="ml-3 text-lg text-gray-700"><span className="font-semibold">Monthly Promotion:</span> 10% off AEP courses this month.</p>
+              </li>
+               <li className="flex items-start">
+                <div className="flex-shrink-0"><CheckCircleIcon className="h-6 w-6 text-emerald-500" /></div>
+                <p className="ml-3 text-lg text-gray-700"><span className="font-semibold">Referral Reward:</span> Refer a friend and you both get 2,000 DZD off your next month.</p>
+              </li>
+            </ul>
+          </div>
+          <div className="mt-10 lg:mt-0 text-center">
+            <CTAButton onClick={() => setPage('placementTest')}>
+              Start Your English Journey
+            </CTAButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Subpage C: Placement Test ---
+const PlacementTestPage = ({ setPage }) => {
+  return (
+    <div className="bg-white">
+      <PageHeader
+        title="Free English Placement Test"
+        subtitle="Discover your current English level in just 20 minutes and find the perfect course for you."
+      />
+      
+      <div className="max-w-4xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        <div className="bg-gray-50 rounded-2xl shadow-xl p-8 lg:p-12">
+          <h2 className="text-2xl font-bold text-gray-900 text-center">Test Instructions</h2>
+          <ul className="mt-8 space-y-6 text-lg text-gray-700 list-decimal list-inside">
+            <li>The test consists of <span className="font-semibold">Grammar, Listening, and Speaking</span> sections.</li>
+            <li>Please ensure you are in a quiet place with a stable internet connection.</li>
+            <li>Use headphones for the listening and speaking parts.</li>
+            <li>The test is not timed, but most students complete it in 20-25 minutes.</li>
+            <li>Be honest! This test is to help you, not to judge you.</li>
+          </ul>
+          
+          <div className="mt-10">
+            <h3 className="text-xl font-semibold text-gray-900 text-center">CEFR-Level Preview</h3>
+            <p className="text-gray-600 text-center mt-2">Your automated result will recommend a course based on the Common European Framework of Reference for Languages (CEFR).</p>
+            <div className="flex justify-between items-center text-center mt-6 text-xs sm:text-base font-semibold text-gray-700">
+              <span className="w-1/6 p-2 bg-blue-100 text-blue-800 rounded-full">A1</span>
+              <span className="w-1/6 p-2 bg-blue-100 text-blue-800 rounded-full">A2</span>
+              <span className="w-1/6 p-2 bg-green-100 text-green-800 rounded-full">B1</span>
+              <span className="w-1/6 p-2 bg-green-100 text-green-800 rounded-full">B2</span>
+              <span className="w-1/6 p-2 bg-yellow-100 text-yellow-800 rounded-full">C1</span>
+              <span className="w-1/6 p-2 bg-yellow-100 text-yellow-800 rounded-full">C2</span>
+            </div>
+             <div className="flex justify-between items-center text-center mt-2 text-xs sm:text-sm text-gray-500">
+              <span className="w-1/3 px-1 text-left">Beginner</span>
+              <span className="w-1/3 px-1 text-center">Intermediate</span>
+              <span className="w-1/3 px-1 text-right">Advanced</span>
+            </div>
+          </div>
+          
+          <div className="mt-12 text-center">
+            <CTAButton onClick={() => alert("Starting the test... (This is a demo)")}>
+              Begin Free Test
+            </CTAButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Subpage D: Student Dashboard ---
+const DashboardPage = ({ setPage }) => {
+  const [activeTab, setActiveTab] = useState('progress');
+  
+  const TabButton = ({ id, label }) => (
+    <button
+      onClick={() => setActiveTab(id)}
+      className={`px-4 py-3 font-semibold text-sm rounded-t-lg border-b-2
+        ${activeTab === id 
+          ? 'border-emerald-500 text-emerald-600' 
+          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+        }
+      `}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="bg-gray-100 min-h-screen">
+      <PageHeader
+        title="Student Dashboard"
+        subtitle="Welcome back, Student! Here's your personalized learning hub."
+      />
+      
+      <div className="max-w-7xl mx-auto -mt-10 pb-16 px-4 sm:px-6 lg:px-8">
+        {/* Tab Navigation */}
+        <div className="border-b border-gray-200">
+          <nav className="-mb-px flex space-x-4" aria-label="Tabs">
+            <TabButton id="progress" label="Attendance & Progress" />
+            <TabButton id="recordings" label="Class Recordings" />
+            <TabButton id="homework" label="Homework" />
+            <TabButton id="messages" label="Teacher Communication" />
+            <TabButton id="certs" label="Certificates" />
+          </nav>
+        </div>
+        
+        {/* Tab Content */}
+        <div className="mt-8 bg-white rounded-2xl shadow-xl p-8">
+          {activeTab === 'progress' && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Your Progress (AEP)</h2>
+              <p className="text-gray-600 mt-2">You are 65% through your Academic English Programme.</p>
+              <div className="w-full bg-gray-200 rounded-full h-4 mt-4 overflow-hidden">
+                <div className="bg-emerald-500 h-4 rounded-full" style={{ width: '65%' }}></div>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mt-8">Attendance</h3>
+              <p className="text-gray-600">12 / 16 classes attended.</p>
+            </div>
+          )}
+          {activeTab === 'recordings' && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Class Recordings Archive</h2>
+              <ul className="mt-4 space-y-3">
+                <li className="p-4 border border-gray-200 rounded-lg flex justify-between items-center">
+                  <span>AEP - Lesson 12: Thesis Statements</span>
+                  <button className="text-emerald-600 font-semibold">Watch</button>
+                </li>
+                <li className="p-4 border border-gray-200 rounded-lg flex justify-between items-center">
+                  <span>AEP - Lesson 11: Presentation Skills</span>
+                  <button className="text-emerald-600 font-semibold">Watch</button>
+                </li>
+              </ul>
+            </div>
+          )}
+          {activeTab === 'homework' && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Homework Upload</h2>
+               <div className="mt-4 p-4 border-2 border-dashed border-gray-300 rounded-lg text-center">
+                 <p className="text-gray-500">Drag & drop your file or click to upload</p>
+                 <button className="mt-4 px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full font-semibold">Upload Homework</button>
+               </div>
+            </div>
+          )}
+          {activeTab === 'messages' && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Communication with Fatima Z.</h2>
+              <p className="text-red-600 text-sm font-medium mt-2">Note: Communication is in-platform only for your safety.</p>
+              <div className="mt-4 border border-gray-200 rounded-lg h-96 p-4 space-y-4 overflow-y-auto">
+                <div className="flex justify-end">
+                  <span className="p-3 bg-emerald-600 text-white rounded-lg max-w-xs">Hello teacher, when is the next assignment due?</span>
+                </div>
+                <div className="flex justify-start">
+                  <span className="p-3 bg-gray-100 text-gray-800 rounded-lg max-w-xs">Hi! It is due this Friday. Please see the 'Homework' tab.</span>
+                </div>
+              </div>
+            </div>
+          )}
+          {activeTab === 'certs' && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Monthly Certificates</h2>
+              <p className="text-gray-600 mt-2">Download your certificates of completion.</p>
+              <button className="mt-6 px-6 py-3 bg-emerald-600 text-white rounded-full font-semibold shadow-md">Download August Certificate</button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Subpage E: Safety & Policies ---
+const SafetyPage = ({ setPage }) => {
+  return (
+    <div className="bg-white">
+      <PageHeader
+        title="Safety & Policies"
+        subtitle="Your security and privacy are fundamental to our platform."
+      />
+      
+      <div className="max-w-4xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        <div className="space-y-8">
+          {[
+            { title: "Data Privacy Statement", content: "We are committed to protecting your personal data. We do not sell your information to third parties. All data is encrypted and stored securely, accessible only to necessary PECSB staff for administrative purposes." },
+            { title: "No Teacher-Student Private Contact", content: "For the safety and protection of all users, all communication between teachers and students must occur exclusively through the official PECSB dashboard messaging system. Exchanging personal contact information (phone numbers, social media, email) is strictly prohibited." },
+            { title: "Refund & Cancellation Rules", content: "You may request a full refund within 48 hours of your purchase. After 48 hours, refunds are pro-rated. Classes can be cancelled or rescheduled with 24 hours' notice without penalty. No-shows or cancellations within 24 hours are non-refundable." },
+            { title: "Anti-Fraud Payment Protection", content: "All payments are processed securely through our verified payment gateway. Teachers are paid by PECSB, not by students directly. Never send money to a teacher's personal account. Report any such requests immediately." }
+          ].map((item) => (
+            <div key={item.title} className="bg-gray-50 rounded-2xl shadow-lg p-8">
+              <h2 className="text-2xl font-bold text-gray-900">{item.title}</h2>
+              <p className="mt-4 text-lg text-gray-600">{item.content}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+// --- Main App Component ---
+
+export default function App() {
+  const [page, setPage] = useState('home');
+  const [showPopup, setShowPopup] = useState(false);
+
+  // Trigger popup on homepage after a delay
+  useEffect(() => {
+    if (page === 'home') {
+      const timer = setTimeout(() => {
+        setShowPopup(true);
+      }, 5000); // 5-second delay
+      return () => clearTimeout(timer);
+    }
+  }, [page]);
+  
+  // Scroll to top on page change
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
+
+  const renderPage = () => {
+    switch (page) {
+      case 'home':
+        return <HomePage setPage={setPage} />;
+      case 'centres':
+        return <CentresPage setPage={setPage} />;
+      case 'pathways':
+        return <PathwaysPage setPage={setPage} />;
+      case 'findTeacher':
+        return <FindTeacherPage setPage={setPage} />;
+      case 'courses':
+        return <CoursesPage setPage={setPage} />;
+      case 'placementTest':
+        return <PlacementTestPage setPage={setPage} />;
+      case 'dashboard':
+        return <DashboardPage setPage={setPage} />;
+      case 'safety':
+        return <SafetyPage setPage={setPage} />;
+      default:
+        return <HomePage setPage={setPage} />;
+    }
+  };
+
+  return (
+    <div className="font-inter antialiased text-gray-800 bg-white">
+      <Navbar setPage={setPage} />
+      <main>
+        {renderPage()}
+      </main>
+      <Footer setPage={setPage} />
+      <LeadMagnetModal show={showPopup} onClose={() => setShowPopup(false)} />
+    </div>
+  );
+}
+
